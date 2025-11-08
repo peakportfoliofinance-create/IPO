@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPO Key Metrics Analyzer by LIKHITH</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom styles for better number input appearance */
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">
+                IPO Key Metrics Analyzer by Likhith
+            </h1>
+            <p class="text-gray-400 mt-2">
+                Enter data from an IPO Prospectus (like an RHP) to calculate key valuation metric Made by Likhith
+            </p>
+        </header>
+
+        <!-- Main Content: Inputs and Results side-by-side on desktop -->
+        <div class="flex flex-col md:flex-row md:space-x-8">
+
+            <!-- Input Form -->
+            <div class="w-full md:w-1/2 bg-gray-800 p-6 rounded-lg shadow-xl border border-gray-700">
+                <h2 class="text-2xl font-semibold mb-6 border-b border-gray-600 pb-3">IPO Data Input</h2>
+                <form id="ipoForm" class="space-y-4">
+                    
+                    <div>
+                        <label for="companyName" class="block text-sm font-medium text-gray-300">Company Name</label>
+                        <input type="text" id="companyName" class="mt-1 block w-full bg-gray-700 border border-gray-600 rounded-md shadow-sm py-2 px-3 text-white focus:outline-none focus:ring-blue-500 focus:border-blue-500" placeholder="e.g., Zomato">
+                    </div>
+
+                    <!-- Financials Section -->
+                    <fieldset class="border border-gray-600 p-4 rounded-lg">
+                        <legend class="text-lg font-medium text-blue-300 px-2">Financials (Post-IPO)</legend>
+                        <div class="space-y-4 mt-2">
+                            <div>
+                                <label for="issuePrice" class="block text-sm font-medium text-gray-300">Issue Price (per share)</label>
+                                <input type="number" id="issuePrice" class="mt-1 block w-full bg-gray-700 border border-gray-600 rounded-md shadow-sm py-2 px-3 text-white focus:outline-none focus:ring-blue-500 focus:border-blue-500" placeholder="e.g., 76">
+                            </div>
+                            <div>
+                                <label for="totalShares" class="block text-sm font-medium text-gray-300">Total Shares (Post-Issue)</label>
+                                <input type="number" id="totalShares" class="mt-1 block w-full bg-gray-700 border border-gray-600 rounded-md shadow-sm py-2 px-3 text-white focus:outline-none focus:ring-blue-500 focus:border-blue-500" placeholder="In Crores, e.g., 65.3">
+                            </div>
+                             <div>
+                                <label for="eps" class="block text-sm font-medium text-gray-300">Diluted EPS (TTM)</label>
+                                <input type="number" id="eps" class="mt-1 block w-full bg-gray-700 border border-gray-600 rounded-md shadow-sm py-2 px-3 text-white focus:outline-none focus:ring-blue-500 focus:border-blue-500" placeholder="Trailing Twelve Months, e.g., 1.5">
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Issue Details Section -->
+                    <fieldset class="border border-gray-600 p-4 rounded-lg">
+                        <legend class="text-lg font-medium text-purple-300 px-2">Issue Details</legend>
+                        <div class="space-y-4 mt-2">
+                            <div>
+                                <label for="issueSize" class="block text-sm font-medium text-gray-300">Total Issue Size</label>
+                                <input type="number" id="issueSize" class="mt-1 block w-full bg-gray-700 border border-gray-600 rounded-md shadow-sm py-2 px-3 text-white focus:outline-none focus:ring-blue-500 focus:border-blue-500" placeholder="In Crores, e.g., 9375">
+                            </div>
+                            <div>
+                                <label for="retailPercent" class="block text-sm font-medium text-gray-300">Retail Quota (%)</label>
+                                <input type="number" id="retailPercent" class="mt-1 block w-full bg-gray-700 border border-gray-600 rounded-md shadow-sm py-2 px-3 text-white focus:outline-none focus:ring-blue-500 focus:border-blue-500" placeholder="e.g., 10">
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Analysis Section -->
+                    <fieldset class="border border-gray-600 p-4 rounded-lg">
+                        <legend class="text-lg font-medium text-green-300 px-2">Market Sentiment (Optional)</legend>
+                        <div class="space-y-4 mt-2">
+                             <div>
+                                <label for="gmp" class="block text-sm font-medium text-gray-300">Grey Market Premium (GMP)</label>
+                                <input type="number" id="gmp" class="mt-1 block w-full bg-gray-700 border border-gray-600 rounded-md shadow-sm py-2 px-3 text-white focus:outline-none focus:ring-blue-500 focus:border-blue-500" placeholder="e.g., 12">
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <div class="flex space-x-4 pt-4">
+                        <button type="button" id="calculateBtn" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-lg font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 focus:ring-offset-gray-800">
+                            Analyze
+                        </button>
+                        <button type="reset" id="resetBtn" class="w-full flex justify-center py-2 px-4 border border-gray-500 rounded-md shadow-sm text-lg font-medium text-gray-200 bg-gray-600 hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-400 focus:ring-offset-gray-800">
+                            Clear
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Results Display -->
+            <div class="w-full md:w-1/2 mt-8 md:mt-0">
+                <div id="results" class="bg-gray-800 p-6 rounded-lg shadow-xl border border-gray-700 sticky top-8">
+                    <h2 class="text-2xl font-semibold mb-6 border-b border-gray-600 pb-3">
+                        Analysis Results for <span id="resultCompanyName" class="text-blue-400">...</span>
+                    </h2>
+                    
+                    <div id="resultsContent" class="space-y-5 hidden">
+                        <!-- Market Cap -->
+                        <div class="p-4 bg-gray-700 rounded-lg">
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-sm font-medium text-gray-300">Post-Issue Market Cap</span>
+                                <span id="marketCap" class="text-2xl font-bold text-purple-300">₹0 Cr.</span>
+                            </div>
+                            <p class="text-xs text-gray-400 mt-1">(Total Shares * Issue Price)</p>
+                        </div>
+                        
+                        <!-- P/E Ratio -->
+                        <div class="p-4 bg-gray-700 rounded-lg">
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-sm font-medium text-gray-300">Price-to-Earnings (P/E)</span>
+                                <span id="peRatio" class="text-2xl font-bold text-green-300">0.00</span>
+                            </div>
+                            <p class="text-xs text-gray-400 mt-1">(Issue Price / EPS). Higher means more expensive.</p>
+                        </div>
+
+                        <!-- Retail Quota -->
+                        <div class="p-4 bg-gray-700 rounded-lg">
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-sm font-medium text-gray-300">Retail Quota Value</span>
+                                <span id="retailQuota" class="text-2xl font-bold text-blue-300">₹0 Cr.</span>
+                            </div>
+                            <p class="text-xs text-gray-400 mt-1">(Total Issue Size * Retail %)</p>
+                        </div>
+
+                        <!-- Listing Price -->
+                        <div class="p-4 bg-gray-700 rounded-lg">
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-sm font-medium text-gray-300">Est. Listing Price (w/ GMP)</span>
+                                <span id="listingPrice" class="text-2xl font-bold text-yellow-300">₹0.00</span>
+                            </div>
+                            <p class="text-xs text-gray-400 mt-1">(Issue Price + GMP). <span class="font-bold">Not a guarantee.</span></p>
+                        </div>
+                    </div>
+                    
+                    <!-- Placeholder -->
+                    <div id="resultsPlaceholder" class="text-center py-10">
+                        <p class="text-gray-400">Enter data and click 'Analyze' to see results.</p>
+                    </div>
+
+                    <!-- Error Message -->
+                     <div id="errorMessage" class="hidden mt-4 p-3 bg-red-800 border border-red-600 text-red-100 rounded-md">
+                        <p><strong>Error:</strong> Please fill in all required fields (Price, Shares, EPS, Size, Retail %) with valid numbers greater than 0.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get DOM elements
+        const calculateBtn = document.getElementById('calculateBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const form = document.getElementById('ipoForm');
+        
+        // Result display elements
+        const resultsContent = document.getElementById('resultsContent');
+        const resultsPlaceholder = document.getElementById('resultsPlaceholder');
+        const errorMessage = document.getElementById('errorMessage');
+        const resultCompanyName = document.getElementById('resultCompanyName');
+
+        // Result value elements
+        const marketCapEl = document.getElementById('marketCap');
+        const peRatioEl = document.getElementById('peRatio');
+        const retailQuotaEl = document.getElementById('retailQuota');
+        const listingPriceEl = document.getElementById('listingPrice');
+
+        // Helper function to format as Indian Crores
+        function formatCrores(num) {
+            if (isNaN(num)) return '₹0 Cr.';
+            return `₹${num.toLocaleString('en-IN', { maximumFractionDigits: 2 })} Cr.`;
+        }
+        
+        // Helper function to format as Rupee value
+        function formatRupees(num) {
+             if (isNaN(num)) return '₹0.00';
+            return `₹${num.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        }
+
+        // Calculation logic
+        function calculateMetrics() {
+            // Get values from form
+            const companyName = document.getElementById('companyName').value || '...';
+            const issuePrice = parseFloat(document.getElementById('issuePrice').value);
+            const totalShares = parseFloat(document.getElementById('totalShares').value); // Assuming in Crores
+            const eps = parseFloat(document.getElementById('eps').value);
+            const issueSize = parseFloat(document.getElementById('issueSize').value); // Assuming in Crores
+            const retailPercent = parseFloat(document.getElementById('retailPercent').value);
+            const gmp = parseFloat(document.getElementById('gmp').value) || 0; // Optional, defaults to 0
+
+            // --- Validation ---
+            const requiredFields = [issuePrice, totalShares, eps, issueSize, retailPercent];
+            let isValid = true;
+            for (const field of requiredFields) {
+                // Check if it's Not a Number or <= 0 (except EPS which can be negative)
+                if (isNaN(field) || (field <= 0 && field !== eps)) {
+                    isValid = false;
+                    break;
+                }
+                // Special check for EPS (cannot be 0 for P/E)
+                if (field === eps && field === 0) {
+                     isValid = false;
+                     break;
+                }
+            }
+
+            if (!isValid) {
+                errorMessage.classList.remove('hidden');
+                resultsContent.classList.add('hidden');
+                resultsPlaceholder.classList.remove('hidden');
+                return;
+            }
+
+            // --- Calculations ---
+            
+            // 1. Market Cap = Total Shares (in Crores) * Issue Price
+            const marketCap = totalShares * issuePrice;
+
+            // 2. P/E Ratio = Issue Price / EPS
+            const peRatio = issuePrice / eps;
+
+            // 3. Retail Quota = Issue Size (in Crores) * (Retail % / 100)
+            const retailQuota = issueSize * (retailPercent / 100);
+
+            // 4. Est. Listing Price = Issue Price + GMP
+            const listingPrice = issuePrice + gmp;
+
+            // --- Display Results ---
+            errorMessage.classList.add('hidden');
+            resultsPlaceholder.classList.add('hidden');
+            resultsContent.classList.remove('hidden');
+
+            resultCompanyName.textContent = companyName;
+            marketCapEl.textContent = formatCrores(marketCap);
+            peRatioEl.textContent = peRatio.toFixed(2);
+            retailQuotaEl.textContent = formatCrores(retailQuota);
+            listingPriceEl.textContent = formatRupees(listingPrice);
+        }
+
+        // Reset logic
+        function resetForm() {
+            form.reset();
+            resultsContent.classList.add('hidden');
+            resultsPlaceholder.classList.remove('hidden');
+            errorMessage.classList.add('hidden');
+            resultCompanyName.textContent = '...';
+        }
+
+        // Event Listeners
+        calculateBtn.addEventListener('click', calculateMetrics);
+        resetBtn.addEventListener('click', resetForm);
+
+    </script>
+</body>
+</html>
+
